@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap | CareerTrack</title>
+    <link rel="stylesheet" href="roadmap.css">
+</head>
+<body>
+
+<header>
+    <h2>🚀 CareerTrack</h2>
+    <a href="home.html">← Back to Dashboard</a>
+</header>
+
+<main>
+    <h1>Career Roadmap</h1>
+    <p>Choose your career path and track your learning journey.</p>
+
+    <div class="selector">
+        <label for="career">Select Career Path</label>
+
+        <select id="career">
+            <option value="">Choose a career</option>
+            <option value="software">Software Engineer</option>
+            <option value="web">Full Stack Developer</option>
+            <option value="data">Data Scientist</option>
+            <option value="cyber">Cybersecurity</option>
+            <option value="gate">GATE CSE</option>
+        </select>
+    </div>
+
+    <div id="result" hidden>
+        <h2 id="careerTitle"></h2>
+        <p id="percentage">Progress: 0%</p>
+
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+
+        <div id="steps"></div>
+    </div>
+</main>
+
+<script src="roadmap.js"></script>
+</body>
+</html>
