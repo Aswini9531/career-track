@@ -1,7 +1,5 @@
 
-const student = JSON.parse(
-    localStorage.getItem("student")
-);
+const student = JSON.parse(localStorage.getItem("student"));
 
 if (!student || !sessionStorage.getItem("loggedIn")) {
     location.replace("index.html");
@@ -17,7 +15,6 @@ const paths = {
         "Build Projects",
         "Interview Preparation"
     ],
-
     web: [
         "HTML",
         "CSS",
@@ -27,7 +24,6 @@ const paths = {
         "SQL and Databases",
         "Deploy a Full Stack Project"
     ],
-
     data: [
         "Python Programming",
         "Statistics and Probability",
@@ -36,7 +32,6 @@ const paths = {
         "Machine Learning",
         "Build Data Science Projects"
     ],
-
     cyber: [
         "Computer Networking",
         "Linux Fundamentals",
@@ -45,7 +40,6 @@ const paths = {
         "Ethical Security Labs",
         "Security Certifications"
     ],
-
     gate: [
         "Engineering Mathematics",
         "Digital Logic",
@@ -67,13 +61,18 @@ const career = document.getElementById("career");
 const result = document.getElementById("result");
 const steps = document.getElementById("steps");
 
-career.addEventListener("change", function() {
+const selectionKey = "selectedCareer-" + student.email;
+
+function loadRoadmap() {
     const path = career.value;
 
     if (!path) {
         result.hidden = true;
+        localStorage.removeItem(selectionKey);
         return;
     }
+
+    localStorage.setItem(selectionKey, path);
 
     result.hidden = false;
     steps.innerHTML = "";
@@ -82,7 +81,10 @@ career.addEventListener("change", function() {
         career.options[career.selectedIndex].text;
 
     const key = "roadmap-" + student.email + "-" + path;
-    const saved = JSON.parse(localStorage.getItem(key) || "[]");
+
+    const saved = JSON.parse(
+        localStorage.getItem(key) || "[]"
+    );
 
     paths[path].forEach(function(topic, i) {
         const label = document.createElement("label");
@@ -106,7 +108,9 @@ career.addEventListener("change", function() {
         const completed = [];
 
         boxes.forEach(function(box, i) {
-            if (box.checked) completed.push(i);
+            if (box.checked) {
+                completed.push(i);
+            }
         });
 
         const percent = Math.round(
@@ -123,4 +127,14 @@ career.addEventListener("change", function() {
     }
 
     updateProgress();
-});
+}
+
+career.addEventListener("change", loadRoadmap);
+
+// Restore the selected career after refreshing
+const savedCareer = localStorage.getItem(selectionKey);
+
+if (savedCareer && paths[savedCareer]) {
+    career.value = savedCareer;
+    loadRoadmap();
+}
