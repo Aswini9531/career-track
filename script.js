@@ -11,6 +11,7 @@ function showRegister() {
     document.getElementById("message").textContent = "";
 }
 
+// Registration
 document.getElementById("registerForm")
 .addEventListener("submit", function(e) {
     e.preventDefault();
@@ -23,17 +24,22 @@ document.getElementById("registerForm")
     localStorage.setItem("student", JSON.stringify(student));
 
     showLogin();
+
     document.getElementById("loginEmail").value = student.email;
 
     document.getElementById("message").textContent =
         "Registration successful! Please login.";
 });
 
+// Login
 document.getElementById("loginForm")
 .addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const student = JSON.parse(localStorage.getItem("student"));
+    const student = JSON.parse(
+        localStorage.getItem("student")
+    );
+
     const email = document.getElementById("loginEmail").value;
 
     if (!student || student.email !== email) {
@@ -43,5 +49,6 @@ document.getElementById("loginForm")
     }
 
     sessionStorage.setItem("loggedIn", "true");
-    window.location.href = "home.html";
+
+    window.location.href = "./home.html";
 });
