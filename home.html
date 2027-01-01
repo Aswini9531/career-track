@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerTrack Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🚀 CareerTrack</h2>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#roadmap">🗺️ Career Roadmap</a>
+    <a href="#skills">💻 Skill Tracker</a>
+    <a href="#gate">📚 GATE Preparation</a>
+    <a href="#internships">🎓 Internships</a>
+    <a href="#resume">📄 Resume Builder</a>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<main id="dashboard">
+    <h1 id="welcome"></h1>
+    <p>Welcome to your CareerTrack dashboard!</p>
+
+    <div class="cards">
+        <section id="roadmap">
+            <h3>🗺️ Career Roadmap</h3>
+            <p>Plan your career path.</p>
+        </section>
+
+        <section id="skills">
+            <h3>💻 Skill Tracker</h3>
+            <p>Track your learning progress.</p>
+        </section>
+
+        <section id="gate">
+            <h3>📚 GATE Preparation</h3>
+            <p>Prepare for your GATE exam.</p>
+        </section>
+
+        <section id="internships">
+            <h3>🎓 Internships</h3>
+            <p>Explore internship opportunities.</p>
+        </section>
+
+        <section id="resume">
+            <h3>📄 Resume Builder</h3>
+            <p>Build your professional resume.</p>
+        </section>
+    </div>
+</main>
+
+<script>
+const student = JSON.parse(localStorage.getItem("student"));
+
+if (!student || !sessionStorage.getItem("loggedIn")) {
+    location.replace("index.html");
+} else {
+    document.getElementById("welcome").textContent =
+        "Welcome, " + student.name + "!";
+}
+
+function logout() {
+    sessionStorage.removeItem("loggedIn");
+    location.replace("index.html");
+}
+</script>
+
+</body>
+</html>
