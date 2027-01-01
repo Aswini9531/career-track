@@ -1,123 +1,324 @@
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
     min-height: 100vh;
-    background: linear-gradient(135deg, #101b46, #6335a5, #167caa);
-    background-size: 200% 200%;
-    animation: gradient 10s ease infinite;
+    color: white;
+    background: radial-gradient(
+        ellipse at top left,
+        #7134a6,
+        #302060 40%,
+        #10132e 75%
+    );
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
 }
 
-@keyframes gradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+/* Galaxy stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px,
+        white, transparent),
+        radial-gradient(2px 2px at 100px 150px,
+        #c4b5fd, transparent),
+        radial-gradient(1px 1px at 200px 70px,
+        white, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
 }
+
+@keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* Floating planets */
+
+.planet {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.planet-one {
+    width: 180px;
+    height: 180px;
+    top: -60px;
+    right: 10%;
+    background: linear-gradient(
+        135deg, #f472b6, #7c3aed, #312e81
+    );
+    box-shadow: 0 0 60px #a855f7;
+}
+
+.planet-two {
+    width: 100px;
+    height: 100px;
+    bottom: 5%;
+    left: 5%;
+    background: linear-gradient(
+        135deg, #67e8f9, #3b82f6, #312e81
+    );
+    box-shadow: 0 0 40px #6366f1;
+}
+
+/* Main layout */
 
 .container {
-    width: 100%;
-    max-width: 420px;
+    width: min(1100px, 92%);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 50px;
+    padding: 40px 0;
+    position: relative;
+    z-index: 1;
 }
 
 .brand {
+    flex: 1;
     text-align: center;
-    color: white;
-    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 65px;
+    animation: float 3s infinite ease-in-out;
 }
 
 .brand h1 {
-    font-size: 38px;
-    margin-bottom: 8px;
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    background: linear-gradient(
+        90deg, #ffffff, #c4b5fd, #67e8f9
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.brand p {
-    font-size: 16px;
+.tagline {
+    color: #e0d7ff;
+    font-size: 19px;
+    margin-top: 10px;
 }
+
+/* Floating 3D-style icons */
+
+.space-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 35px 0;
+    font-size: 58px;
+}
+
+.space-art span {
+    display: inline-block;
+    filter: drop-shadow(0 10px 12px #a855f755);
+    animation: float 3s infinite ease-in-out;
+}
+
+.art-rocket {
+    font-size: 85px;
+    animation-delay: 0.5s !important;
+}
+
+.art-cap {
+    animation-delay: 1s !important;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.features span {
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px;
+}
+
+/* Glass authentication card */
 
 .auth-card {
-    background: white;
-    padding: 30px;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    width: 420px;
+    max-width: 100%;
+    padding: 35px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 26px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.3),
+        0 0 30px rgba(168,85,247,0.15);
     animation: appear 0.7s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
+[hidden] {
+    display: none !important;
 }
 
-.tabs button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    background: #eeeeee;
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
 }
 
-.tabs button.active {
-    background: #5b45d6;
-    color: white;
+.auth-card h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
-h2 {
-    color: #202044;
-    margin-bottom: 10px;
+.subtitle {
+    font-size: 14px;
+    color: #ddd6fe;
+    margin-bottom: 22px;
 }
 
-form p {
-    color: #666;
-    margin-bottom: 18px;
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #ede9fe;
 }
 
 input {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 9px;
-    margin-bottom: 15px;
-    font-size: 15px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(15,23,42,0.35);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #c4b5d9;
 }
 
 input:focus {
-    outline: 2px solid #7355ed;
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(167,139,250,0.4);
 }
+
+/* Gradient button */
 
 .main-btn {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(90deg, #5b45d6, #2676e8);
-    color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
+    background: linear-gradient(
+        90deg, #9333ea, #6366f1, #3b82f6
+    );
+    color: white;
+    font-family: inherit;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .main-btn:hover {
-    transform: scale(1.03);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #8b5cf680;
+}
+
+.switch-text {
+    text-align: center;
+    font-size: 13px;
+    color: #e9d5ff;
+    margin-top: 20px;
+}
+
+a {
+    color: #67e8f9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 #message {
     text-align: center;
-    margin-top: 15px;
-    color: #4433aa;
+    margin-top: 10px;
+    font-size: 14px;
 }
 
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        gap: 25px;
+        padding: 25px 0;
+    }
+
+    .brand h1 {
+        font-size: 42px;
+    }
+
+    .space-art {
+        margin: 15px 0;
+        font-size: 35px;
+    }
+
+    .art-rocket {
+        font-size: 50px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .planet-one {
+        width: 90px;
+        height: 90px;
+    }
+}
