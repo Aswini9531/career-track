@@ -11,44 +11,76 @@ function showRegister() {
     document.getElementById("message").textContent = "";
 }
 
-// Registration
+function message(text) {
+    document.getElementById("message").textContent = text;
+}
+
+async function hashPassword(password, salt) {
+    const data = new TextEncoder().encode(salt + password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
+
 document.getElementById("registerForm")
-.addEventListener("submit", function(e) {
+.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    const student = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value
-    };
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-    localStorage.setItem("student", JSON.stringify(student));
-
-    showLogin();
-
-    document.getElementById("loginEmail").value = student.email;
-
-    document.getElementById("message").textContent =
-        "Registration successful! Please login.";
-});
-
-// Login
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const student = JSON.parse(
-        localStorage.getItem("student")
-    );
-
-    const email = document.getElementById("loginEmail").value;
-
-    if (!student || student.email !== email) {
-        document.getElementById("message").textContent =
-            "Please register first.";
+    if (!name || password.length < 8) {
+        message("Enter your name and an 8-character password.");
         return;
     }
 
-    sessionStorage.setItem("loggedIn", "true");
+    const key = "account-" + email.toLowerCase();
+    if (localStorage.getItem(key)) {
+        message("Email already registered. Please login.");
+        return;
+    }
 
-    window.location.href = "./home.html";
+    const salt = crypto.randomUUID();
+    const passwordHash = await hashPassword(password, salt);
+
+    const account = { name, email, salt, passwordHash };
+    localStorage.setItem(key, JSON.stringify(account));
+
+    showLogin();
+    document.getElementById("loginEmail").value = email;
+    message("Registration successful! Please login.");
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const key = "account-" + email.toLowerCase();
+    const account = JSON.parse(localStorage.getItem(key));
+
+    if (!account) {
+        message("Account not found. Please register first.");
+        return;
+    }
+
+    const hash = await hashPassword(password, account.salt);
+
+    if (hash !== account.passwordHash) {
+        message("Incorrect password. Please try again.");
+        return;
+    }
+
+    localStorage.setItem("student", JSON.stringify({
+        name: account.name,
+        email: account.email
+    }));
+
+    sessionStorage.setItem("loggedIn", "true");
+    window.location.href = "home.html";
 });
