@@ -1,57 +1,123 @@
 const subjects = {
 
-    CS: [
-        "C Programming",
-        "Data Structures",
-        "DBMS",
-        "Operating Systems",
-        "Computer Networks",
-        "Algorithms",
-        "Computer Organization",
-        "Theory of Computation"
-    ],
+    AE: ["Aerodynamics", "Flight Mechanics",
+        "Propulsion", "Aerospace Structures"],
 
-    EC: [
-        "Digital Electronics",
-        "Analog Electronics",
-        "Signals and Systems",
-        "Communication Systems"
-    ],
+    AG: ["Soil and Water Conservation",
+        "Farm Machinery", "Irrigation Engineering",
+        "Agricultural Processing"],
 
-    EE: [
-        "Electrical Circuits",
-        "Power Systems",
-        "Control Systems",
-        "Electrical Machines"
-    ],
+    AR: ["Building Materials", "Architecture",
+        "Urban Planning", "Construction Management"],
 
-    ME: [
-        "Thermodynamics",
-        "Fluid Mechanics",
-        "Heat Transfer",
-        "Manufacturing"
-    ],
+    BM: ["Biomedical Instrumentation",
+        "Medical Imaging", "Biomechanics",
+        "Biomedical Signal Processing"],
 
-    CE: [
-        "Structural Engineering",
+    BT: ["Biochemistry", "Microbiology",
+        "Genetics", "Bioprocess Engineering"],
+
+    CE: ["Structural Engineering",
         "Geotechnical Engineering",
-        "Transportation",
-        "Environmental Engineering"
-    ],
+        "Transportation", "Environmental Engineering",
+        "Hydraulics", "Surveying"],
 
-    CH: [
-        "Thermodynamics",
-        "Mass Transfer",
-        "Fluid Mechanics",
-        "Reaction Engineering"
-    ],
+    CH: ["Thermodynamics", "Fluid Mechanics",
+        "Heat Transfer", "Mass Transfer",
+        "Reaction Engineering", "Process Control"],
 
-    DA: [
-        "Python Programming",
-        "Machine Learning",
-        "Probability",
-        "Linear Algebra"
-    ]
+    CS: ["C Programming", "Data Structures",
+        "Algorithms", "DBMS", "Operating Systems",
+        "Computer Networks", "Computer Organization",
+        "Theory of Computation", "Compiler Design",
+        "Digital Logic", "Discrete Mathematics",
+        "Engineering Mathematics"],
+
+    CY: ["Physical Chemistry", "Organic Chemistry",
+        "Inorganic Chemistry"],
+
+    DA: ["Python Programming", "Machine Learning",
+        "Probability", "Linear Algebra",
+        "DBMS", "Artificial Intelligence",
+        "Data Structures and Algorithms"],
+
+    EC: ["Digital Electronics", "Analog Electronics",
+        "Signals and Systems", "Communication Systems",
+        "Control Systems", "Electronic Devices"],
+
+    EE: ["Electrical Circuits", "Power Systems",
+        "Control Systems", "Electrical Machines",
+        "Power Electronics", "Measurements"],
+
+    ES: ["Air Pollution", "Water Pollution",
+        "Solid Waste Management", "Environmental Chemistry",
+        "Environmental Management"],
+
+    EY: ["Ecology", "Evolution",
+        "Population Biology", "Conservation Biology"],
+
+    GE: ["Surveying", "Remote Sensing",
+        "GIS", "Photogrammetry", "Image Processing"],
+
+    GG: ["Geology", "Geophysics", "Mineralogy",
+        "Petrology", "Structural Geology"],
+
+    IN: ["Measurements", "Control Systems",
+        "Sensors", "Industrial Instrumentation",
+        "Analog Electronics", "Digital Electronics"],
+
+    MA: ["Linear Algebra", "Calculus",
+        "Real Analysis", "Complex Analysis",
+        "Abstract Algebra", "Differential Equations"],
+
+    ME: ["Thermodynamics", "Fluid Mechanics",
+        "Heat Transfer", "Manufacturing",
+        "Engineering Mechanics", "Machine Design",
+        "Strength of Materials"],
+
+    MN: ["Mining Methods", "Mine Safety",
+        "Mine Ventilation", "Mineral Processing"],
+
+    MT: ["Physical Metallurgy", "Mechanical Metallurgy",
+        "Extractive Metallurgy", "Materials Science"],
+
+    NM: ["Ship Design", "Marine Engineering",
+        "Fluid Mechanics", "Ship Stability"],
+
+    PE: ["Reservoir Engineering", "Drilling Engineering",
+        "Petroleum Production", "Petroleum Geology"],
+
+    PH: ["Quantum Mechanics", "Classical Mechanics",
+        "Electromagnetism", "Thermodynamics",
+        "Optics", "Solid State Physics"],
+
+    PI: ["Industrial Engineering", "Production Planning",
+        "Operations Research", "Manufacturing",
+        "Quality Control"],
+
+    RA: ["Robotics", "Automation",
+        "Control Systems", "Robot Kinematics",
+        "Sensors", "Programming"],
+
+    ST: ["Probability", "Statistical Inference",
+        "Linear Models", "Sampling Theory",
+        "Stochastic Processes"],
+
+    TF: ["Fibre Science", "Yarn Manufacturing",
+        "Fabric Manufacturing", "Textile Chemistry"],
+
+    XE: ["Engineering Mathematics", "Fluid Mechanics",
+        "Materials Science", "Solid Mechanics",
+        "Thermodynamics", "Polymer Science",
+        "Food Technology", "Atmospheric Sciences",
+        "Energy Science", "Textile Engineering"],
+
+    XH: ["Reasoning and Comprehension", "Economics",
+        "English", "Linguistics", "Philosophy",
+        "Psychology", "Sociology"],
+
+    XL: ["Chemistry", "Biochemistry", "Botany",
+        "Microbiology", "Zoology", "Food Technology"]
 
 };
 
