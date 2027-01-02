@@ -477,6 +477,102 @@ function showHistory() {
 showHistory();
 Object.assign(questionBank, {
 
+    "Aerodynamics": [
+        {
+            q: "What is the upward force acting on an aircraft called?",
+            options: ["Drag", "Lift", "Weight", "Thrust"],
+            answer: 1
+        }
+    ],
+
+    "Flight Mechanics": [
+        {
+            q: "Which force opposes aircraft motion?",
+            options: ["Lift", "Thrust", "Drag", "Weight"],
+            answer: 2
+        }
+    ],
+
+    "Compiler Design": [
+        {
+            q: "What is the first phase of a compiler?",
+            options: [
+                "Code Generation",
+                "Lexical Analysis",
+                "Optimization",
+                "Linking"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Digital Logic": [
+        {
+            q: "Which gate is called a universal gate?",
+            options: ["AND", "OR", "NAND", "NOT"],
+            answer: 2
+        }
+    ],
+
+    "Discrete Mathematics": [
+        {
+            q: "How many elements are in the power set of a set with 3 elements?",
+            options: ["3", "6", "8", "9"],
+            answer: 2
+        }
+    ],
+
+    "Engineering Mathematics": [
+        {
+            q: "What is the derivative of x squared?",
+            options: ["x", "2x", "x cubed", "2"],
+            answer: 1
+        }
+    ],
+
+    "Machine Design": [
+        {
+            q: "Which component supports a rotating shaft?",
+            options: ["Bearing", "Spring", "Bolt", "Gear"],
+            answer: 0
+        }
+    ],
+
+    "Strength of Materials": [
+        {
+            q: "Stress is defined as force divided by?",
+            options: ["Volume", "Area", "Length", "Time"],
+            answer: 1
+        }
+    ],
+
+    "Artificial Intelligence": [
+        {
+            q: "Which search algorithm uses a heuristic?",
+            options: ["A*", "BFS", "DFS", "Linear Search"],
+            answer: 0
+        }
+    ],
+
+    "Power Electronics": [
+        {
+            q: "Which device converts AC into DC?",
+            options: ["Inverter", "Rectifier", "Transformer", "Motor"],
+            answer: 1
+        }
+    ],
+
+    "Surveying": [
+        {
+            q: "Which instrument measures horizontal and vertical angles?",
+            options: ["Theodolite", "Thermometer", "Ammeter", "Barometer"],
+            answer: 0
+        }
+    ]
+
+});
+Object.assign(questionBank, {
+
     "Algorithms": [
         {
             q: "Which algorithm uses divide and conquer?",
