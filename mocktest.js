@@ -186,3 +186,62 @@ function submitTest() {
     window.scrollTo(0, 0);
 
 }
+function showTestHistory() {
+
+    const user =
+        sessionStorage.getItem("loggedIn") || "guest";
+
+    const key = "mockResults_" + user;
+
+    const results = JSON.parse(
+        localStorage.getItem(key) || "[]"
+    );
+
+    const history =
+        document.getElementById("testHistory");
+
+    history.innerHTML = "";
+
+    if (results.length === 0) {
+        history.textContent = "No previous tests found.";
+        return;
+    }
+
+    results.forEach((result, index) => {
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const details = document.createElement("p");
+
+        details.textContent =
+            result.paper +
+            " | Score: " + result.score +
+            "/" + result.total +
+            " | Accuracy: " + result.percentage + "%" +
+            " | Date: " + result.date;
+
+        const button = document.createElement("button");
+
+        button.textContent = "Delete Result";
+
+        button.onclick = () => {
+
+            if (!confirm("Delete this result?")) return;
+
+            results.splice(index, 1);
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(results)
+            );
+
+            showTestHistory();
+        };
+
+        card.append(details, button);
+        history.appendChild(card);
+    });
+}
+
+showTestHistory();
