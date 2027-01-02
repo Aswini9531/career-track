@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GATE Mock Test</title>
+    <link rel="stylesheet" href="mocktest.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📝 GATE Mock Test</h1>
+    <a href="home.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <div class="card" id="setup">
+
+        <h2>Select GATE Paper</h2>
+
+        <select id="paper">
+
+            <option value="">Select your paper</option>
+            <option>Computer Science (CS)</option>
+            <option>Electronics (EC)</option>
+            <option>Electrical (EE)</option>
+            <option>Mechanical (ME)</option>
+            <option>Civil (CE)</option>
+            <option>Chemical (CH)</option>
+            <option>Information Technology (IT)</option>
+            <option>Data Science and AI (DA)</option>
+            <option>Other</option>
+
+        </select>
+
+        <p>Practice General Aptitude questions.</p>
+
+        <button onclick="startTest()">
+            Start Mock Test
+        </button>
+
+    </div>
+
+    <div class="card" id="test" hidden>
+
+        <h2 id="paperTitle"></h2>
+
+        <div id="questions"></div>
+
+        <button onclick="submitTest()">
+            Submit Test
+        </button>
+
+    </div>
+
+    <div class="card" id="result" hidden>
+
+        <h2>Test Result</h2>
+
+        <h1 id="score"></h1>
+
+        <p id="percentage"></p>
+
+        <div id="review"></div>
+
+        <button onclick="location.reload()">
+            Retake Test
+        </button>
+
+    </div>
+
+</main>
+
+<script src="mocktest.js"></script>
+
+</body>
+</html>
