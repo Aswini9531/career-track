@@ -464,3 +464,186 @@ Object.assign(questionBank, {
     ]
 
 });
+Object.assign(questionBank, {
+
+    "Analog Electronics": [
+        {
+            q: "Which device is used for amplification?",
+            options: [
+                "Transistor",
+                "Resistor",
+                "Fuse",
+                "Switch"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Signals and Systems": [
+        {
+            q: "Which transform converts time domain to frequency domain?",
+            options: [
+                "Fourier Transform",
+                "Boolean Transform",
+                "Matrix Transform",
+                "None"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Communication Systems": [
+        {
+            q: "What does AM stand for?",
+            options: [
+                "Amplitude Modulation",
+                "Analog Memory",
+                "Automatic Mode",
+                "Amplitude Machine"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Power Systems": [
+        {
+            q: "Which device changes AC voltage levels?",
+            options: [
+                "Motor",
+                "Transformer",
+                "Battery",
+                "Resistor"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Control Systems": [
+        {
+            q: "Which controller contains proportional, integral and derivative actions?",
+            options: ["P", "PI", "PID", "PD"],
+            answer: 2
+        }
+    ],
+
+    "Electrical Machines": [
+        {
+            q: "Which machine converts electrical energy into mechanical energy?",
+            options: [
+                "Generator",
+                "Motor",
+                "Transformer",
+                "Rectifier"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Heat Transfer": [
+        {
+            q: "Heat transfer through a solid mainly occurs by?",
+            options: [
+                "Conduction",
+                "Convection",
+                "Evaporation",
+                "Condensation"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Manufacturing": [
+        {
+            q: "Which process joins two metal pieces?",
+            options: [
+                "Casting",
+                "Welding",
+                "Drilling",
+                "Grinding"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Geotechnical Engineering": [
+        {
+            q: "Which material is mainly studied in geotechnical engineering?",
+            options: [
+                "Soil",
+                "Plastic",
+                "Glass",
+                "Rubber"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Transportation": [
+        {
+            q: "What is the primary purpose of a highway?",
+            options: [
+                "Water storage",
+                "Transportation",
+                "Power generation",
+                "Waste treatment"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Environmental Engineering": [
+        {
+            q: "Which gas is mainly responsible for acid rain among these?",
+            options: [
+                "Oxygen",
+                "Sulphur dioxide",
+                "Hydrogen",
+                "Nitrogen"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Reaction Engineering": [
+        {
+            q: "A catalyst increases reaction rate by lowering what?",
+            options: [
+                "Activation energy",
+                "Temperature",
+                "Pressure",
+                "Volume"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Python Programming": [
+        {
+            q: "Which keyword defines a function in Python?",
+            options: ["fun", "def", "function", "define"],
+            answer: 1
+        }
+    ],
+
+    "Probability": [
+        {
+            q: "What is the probability of getting a head when tossing a fair coin?",
+            options: ["0", "1", "0.5", "2"],
+            answer: 2
+        }
+    ],
+
+    "Linear Algebra": [
+        {
+            q: "How many rows and columns does a 3 × 3 matrix have?",
+            options: [
+                "3 rows and 3 columns",
+                "2 rows and 3 columns",
+                "3 rows and 2 columns",
+                "9 rows and 9 columns"
+            ],
+            answer: 0
+        }
+    ]
+
+});
