@@ -357,3 +357,55 @@ document.getElementById("retake").onclick = () => {
     window.scrollTo(0, 0);
 
 };
+function showHistory() {
+
+    const container = document.getElementById("history");
+    container.innerHTML = "";
+
+    if (results.length === 0) {
+        container.textContent = "No subject tests completed.";
+        return;
+    }
+
+    results.forEach((result, index) => {
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const details = document.createElement("p");
+
+        details.textContent =
+            result.branch + " | " +
+            result.subject + " | Score: " +
+            result.score + "/" + result.total +
+            " | Accuracy: " + result.accuracy +
+            "% | " + result.date;
+
+        const button = document.createElement("button");
+
+        button.textContent = "Delete Result";
+        button.className = "delete";
+
+        button.onclick = () => {
+
+            if (!confirm("Delete this result?")) return;
+
+            results.splice(index, 1);
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(results)
+            );
+
+            showHistory();
+
+        };
+
+        card.append(details, button);
+        container.appendChild(card);
+
+    });
+
+}
+
+showHistory();
