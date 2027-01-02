@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Subject-wise Mock Test</title>
+    <link rel="stylesheet" href="subjecttest.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📝 Subject-wise Mock Test</h1>
+    <a href="home.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <div class="card" id="setup">
+
+        <h2>Select Your Test</h2>
+
+        <label for="branch">GATE Branch</label>
+
+        <select id="branch">
+            <option value="">Select Branch</option>
+            <option value="CS">Computer Science</option>
+            <option value="EC">Electronics</option>
+            <option value="EE">Electrical</option>
+            <option value="ME">Mechanical</option>
+            <option value="CE">Civil</option>
+            <option value="CH">Chemical</option>
+            <option value="DA">Data Science and AI</option>
+        </select>
+
+        <label for="subject">Subject</label>
+
+        <select id="subject">
+            <option value="">Select Subject</option>
+        </select>
+
+        <button id="startTest">Start Subject Test</button>
+
+    </div>
+
+    <div class="card" id="test" hidden>
+
+        <h2 id="testTitle"></h2>
+
+        <div id="questions"></div>
+
+        <button id="submitTest">Submit Test</button>
+
+    </div>
+
+    <div class="card" id="result" hidden>
+
+        <h2>Test Result</h2>
+
+        <h1 id="score"></h1>
+
+        <p id="accuracy"></p>
+
+        <div id="review"></div>
+
+        <button id="retake">Take Another Test</button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📊 Subject Test History</h2>
+
+        <div id="history"></div>
+
+    </div>
+
+</main>
+
+<script src="subjecttest.js"></script>
+
+</body>
+</html>
