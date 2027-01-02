@@ -409,3 +409,58 @@ function showHistory() {
 }
 
 showHistory();
+Object.assign(questionBank, {
+
+    "Algorithms": [
+        {
+            q: "Which algorithm uses divide and conquer?",
+            options: [
+                "Bubble Sort",
+                "Merge Sort",
+                "Insertion Sort",
+                "Selection Sort"
+            ],
+            answer: 1
+        }
+    ],
+
+    "Computer Organization": [
+        {
+            q: "Which memory is the fastest?",
+            options: [
+                "RAM",
+                "Hard Disk",
+                "Register",
+                "ROM"
+            ],
+            answer: 2
+        }
+    ],
+
+    "Theory of Computation": [
+        {
+            q: "Which machine recognizes regular languages?",
+            options: [
+                "Finite Automata",
+                "Turing Machine only",
+                "Pushdown Automata only",
+                "None"
+            ],
+            answer: 0
+        }
+    ],
+
+    "Algorithms": [
+        {
+            q: "What is the time complexity of binary search?",
+            options: [
+                "O(n)",
+                "O(n²)",
+                "O(log n)",
+                "O(1)"
+            ],
+            answer: 2
+        }
+    ]
+
+});
