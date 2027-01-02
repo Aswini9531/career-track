@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Study Timer</title>
+    <link rel="stylesheet" href="timer.css">
+</head>
+
+<body>
+
+<header>
+    <h1>⏱ Study Timer</h1>
+    <a href="home.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>Focus Study Session</h2>
+
+        <input type="text" id="subject"
+               placeholder="Enter subject name">
+
+        <div id="clock">00:00:00</div>
+
+        <div class="buttons">
+
+            <button id="start">▶ Start</button>
+
+            <button id="pause">⏸ Pause</button>
+
+            <button id="reset">↻ Reset</button>
+
+            <button id="save">💾 Save</button>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Total Study Time</h2>
+
+        <h1 id="total">0 minutes</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Study History</h2>
+
+        <div id="history"></div>
+
+    </div>
+
+</main>
+
+<script src="timer.js"></script>
+
+</body>
+</html>
