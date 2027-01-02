@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE Study Planner</title>
+    <link rel="stylesheet" href="planner.css">
+</head>
+<body>
+
+<header>
+    <h1>📅 GATE Study Planner</h1>
+    <a href="home.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <div class="card">
+        <h2>Add Daily Study Goal</h2>
+
+        <label for="date">Study Date</label>
+        <input type="date" id="date" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject"
+               placeholder="Enter subject name">
+
+        <label for="goal">Study Goal</label>
+        <input type="text" id="goal"
+               placeholder="Example: Complete DBMS Unit 1">
+
+        <label for="hours">Planned Study Hours</label>
+        <input type="number" id="hours"
+               min="0.5" max="24" step="0.5"
+               placeholder="Example: 1">
+
+        <button id="save-goal">Save Study Goal</button>
+    </div>
+
+    <div class="card">
+        <h2>Study Progress</h2>
+        <h1 id="percent">0%</h1>
+
+        <div class="progress-bar">
+            <div id="fill"></div>
+        </div>
+
+        <p id="summary">0 goals completed</p>
+    </div>
+
+    <div class="card">
+        <h2>Study Records</h2>
+        <div id="records"></div>
+    </div>
+
+</main>
+
+<script src="planner.js"></script>
+</body>
+</html>
