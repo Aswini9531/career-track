@@ -211,3 +211,149 @@ const questionBank = {
     ]
 
 };
+let currentQuestions = [];
+let currentSubject = "";
+let currentBranch = "";
+
+const user = sessionStorage.getItem("loggedIn") || "guest";
+const storageKey = "subjectTests_" + user;
+
+let results = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+);
+
+document.getElementById("startTest").onclick = () => {
+
+    currentBranch = branch.value;
+    currentSubject = subject.value;
+
+    if (!currentBranch || !currentSubject) {
+        alert("Select branch and subject.");
+        return;
+    }
+
+    currentQuestions = questionBank[currentSubject] || [];
+
+    if (currentQuestions.length === 0) {
+        alert("Questions for this subject are not added yet.");
+        return;
+    }
+
+    document.getElementById("setup").hidden = true;
+    document.getElementById("test").hidden = false;
+
+    document.getElementById("testTitle").textContent =
+        currentBranch + " - " + currentSubject;
+
+    const container = document.getElementById("questions");
+    container.innerHTML = "";
+
+    currentQuestions.forEach((q, i) => {
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const title = document.createElement("h3");
+        title.textContent = (i + 1) + ". " + q.q;
+
+        card.appendChild(title);
+
+        q.options.forEach((option, j) => {
+
+            const label = document.createElement("label");
+            const radio = document.createElement("input");
+
+            radio.type = "radio";
+            radio.name = "q" + i;
+            radio.value = j;
+
+            label.append(radio, " " + option);
+            card.appendChild(label);
+
+        });
+
+        container.appendChild(card);
+
+    });
+
+};
+
+document.getElementById("submitTest").onclick = () => {
+
+    let score = 0;
+
+    const review = document.getElementById("review");
+    review.innerHTML = "";
+
+    currentQuestions.forEach((q, i) => {
+
+        const selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        const correct = selected &&
+            Number(selected.value) === q.answer;
+
+        if (correct) score++;
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const title = document.createElement("h3");
+        title.textContent = q.q;
+
+        const status = document.createElement("p");
+
+        status.className = correct ? "correct" : "incorrect";
+
+        status.textContent = correct
+            ? "Correct"
+            : selected ? "Incorrect" : "Not Attempted";
+
+        const answer = document.createElement("p");
+
+        answer.textContent =
+            "Correct Answer: " + q.options[q.answer];
+
+        card.append(title, status, answer);
+        review.appendChild(card);
+
+    });
+
+    const percent = Math.round(
+        score / currentQuestions.length * 100
+    );
+
+    document.getElementById("test").hidden = true;
+    document.getElementById("result").hidden = false;
+
+    document.getElementById("score").textContent =
+        score + " / " + currentQuestions.length;
+
+    document.getElementById("accuracy").textContent =
+        "Accuracy: " + percent + "%";
+
+    results.push({
+        branch: currentBranch,
+        subject: currentSubject,
+        score: score,
+        total: currentQuestions.length,
+        accuracy: percent,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem(storageKey, JSON.stringify(results));
+
+    showHistory();
+    window.scrollTo(0, 0);
+
+};
+
+document.getElementById("retake").onclick = () => {
+
+    document.getElementById("result").hidden = true;
+    document.getElementById("setup").hidden = false;
+
+    window.scrollTo(0, 0);
+
+};
