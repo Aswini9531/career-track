@@ -117,3 +117,16 @@ button:hover {
 .done {
     color: #16a34a;
 }
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
