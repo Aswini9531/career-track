@@ -1,5 +1,4 @@
 const user = sessionStorage.getItem("loggedIn") || "guest";
-
 const key = "studyTimer_" + user;
 
 let records = JSON.parse(
@@ -37,7 +36,6 @@ document.getElementById("start").onclick = () => {
     if (interval !== null) return;
 
     startedAt = Date.now();
-
     interval = setInterval(updateClock, 250);
 };
 
@@ -56,7 +54,6 @@ document.getElementById("pause").onclick = () => {
 function resetTimer() {
 
     clearInterval(interval);
-
     interval = null;
     accumulated = 0;
     seconds = 0;
@@ -64,10 +61,7 @@ function resetTimer() {
     updateClock();
 }
 
-document.getElementById("reset").onclick = () => {
-
-    resetTimer();
-};
+document.getElementById("reset").onclick = resetTimer;
 
 document.getElementById("save").onclick = () => {
 
@@ -124,13 +118,13 @@ function renderHistory() {
 
         details.textContent =
             record.subject + " | " +
-            Math.floor(record.seconds / 60) +
-            " min " +
-            record.seconds % 60 +
-            " sec | " + record.date;
+            Math.floor(record.seconds / 60) + " min " +
+            record.seconds % 60 + " sec | " +
+            record.date;
 
         const deleteBtn = document.createElement("button");
 
+        deleteBtn.type = "button";
         deleteBtn.textContent = "🗑 Delete History";
         deleteBtn.className = "delete-history";
 
@@ -151,7 +145,6 @@ function renderHistory() {
         };
 
         card.append(details, deleteBtn);
-
         container.appendChild(card);
     });
 
@@ -160,3 +153,5 @@ function renderHistory() {
         Math.floor(total % 3600 / 60) + " min " +
         total % 60 + " sec";
 }
+
+renderHistory();
