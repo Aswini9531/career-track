@@ -109,26 +109,54 @@ function renderHistory() {
 
     let total = 0;
 
-    records.forEach(record => {
+    if (records.length === 0) {
+        container.textContent = "No study history yet.";
+    }
+
+    records.forEach((record, index) => {
 
         total += record.seconds;
 
         const card = document.createElement("div");
-
         card.className = "record";
 
-        card.textContent =
+        const details = document.createElement("p");
+
+        details.textContent =
             record.subject + " | " +
             Math.floor(record.seconds / 60) +
-            " min " + record.seconds % 60 +
+            " min " +
+            record.seconds % 60 +
             " sec | " + record.date;
+
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "🗑 Delete History";
+        deleteBtn.className = "delete-history";
+
+        deleteBtn.onclick = () => {
+
+            if (!confirm("Delete this study history?")) {
+                return;
+            }
+
+            records.splice(index, 1);
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(records)
+            );
+
+            renderHistory();
+        };
+
+        card.append(details, deleteBtn);
 
         container.appendChild(card);
     });
 
     document.getElementById("total").textContent =
         Math.floor(total / 3600) + " hrs " +
-        Math.floor(total % 3600 / 60) + " min";
+        Math.floor(total % 3600 / 60) + " min " +
+        total % 60 + " sec";
 }
-
-renderHistory();
