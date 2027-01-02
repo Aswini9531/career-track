@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GATE Preparation</title>
+    <link rel="stylesheet" href="gate.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎯 GATE Preparation</h1>
+    <a href="home.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <div class="card">
+        <h2>Select Your GATE Paper</h2>
+
+        <select id="branch">
+            <option value="">Select Paper</option>
+            <option value="CS">Computer Science</option>
+            <option value="EC">Electronics & Communication</option>
+            <option value="EE">Electrical Engineering</option>
+            <option value="ME">Mechanical Engineering</option>
+            <option value="CE">Civil Engineering</option>
+            <option value="CH">Chemical Engineering</option>
+            <option value="DA">Data Science & AI</option>
+            <option value="IT">Information Technology (CS)</option>
+            <option value="AE">Aerospace Engineering</option>
+            <option value="AG">Agricultural Engineering</option>
+            <option value="BT">Biotechnology</option>
+            <option value="BM">Biomedical Engineering</option>
+            <option value="CY">Chemistry</option>
+            <option value="MA">Mathematics</option>
+            <option value="PH">Physics</option>
+            <option value="GG">Geology & Geophysics</option>
+            <option value="AR">Architecture & Planning</option>
+            <option value="EY">Ecology & Evolution</option>
+            <option value="ES">Environmental Science</option>
+            <option value="GE">Geomatics</option>
+            <option value="IN">Instrumentation</option>
+            <option value="MN">Mining Engineering</option>
+            <option value="MT">Metallurgical Engineering</option>
+            <option value="NM">Naval Architecture</option>
+            <option value="PE">Petroleum Engineering</option>
+            <option value="PI">Production & Industrial</option>
+            <option value="ST">Statistics</option>
+            <option value="TF">Textile Engineering</option>
+            <option value="XE">Engineering Sciences</option>
+            <option value="XH">Humanities & Social Sciences</option>
+            <option value="XL">Life Sciences</option>
+        </select>
+    </div>
+
+    <div class="card" id="overview" hidden>
+        <h2>Overall Preparation</h2>
+
+        <h1 id="percentage">0%</h1>
+
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <p id="count"></p>
+    </div>
+
+    <div id="study-section" hidden>
+
+        <h2 id="subject-title">Subjects</h2>
+
+        <div id="subjects"></div>
+
+        <div class="card">
+            <h3>Add Your Own Subject</h3>
+
+            <input type="text" id="new-subject"
+                   placeholder="Enter subject name">
+
+            <button id="add-subject">Add Subject</button>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="gate.js"></script>
+
+</body>
+</html>
