@@ -348,6 +348,33 @@ function renderSubjects() {
 
         card.append(title, label, status);
 
+const deleteBtn = document.createElement("button");
+
+deleteBtn.textContent = "🗑 Delete Subject";
+deleteBtn.className = "delete-btn";
+
+deleteBtn.addEventListener("click", () => {
+
+    if (confirm("Are you sure you want to delete " + subject + "?")) {
+
+        subjects.splice(index, 1);
+
+        const updated = {};
+
+        subjects.forEach((s, i) => {
+            const oldIndex = i >= index ? i + 1 : i;
+            updated[i] = !!completed[oldIndex];
+        });
+
+        completed = updated;
+
+        saveProgress();
+        renderSubjects();
+    }
+});
+
+card.appendChild(deleteBtn);
+
         container.appendChild(card);
     });
 
