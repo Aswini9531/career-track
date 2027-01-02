@@ -298,7 +298,6 @@ function loadPaper() {
 
     renderSubjects();
 }
-
 function renderSubjects() {
 
     container.innerHTML = "";
@@ -306,7 +305,6 @@ function renderSubjects() {
     subjects.forEach((subject, index) => {
 
         const card = document.createElement("div");
-
         card.className = "subject-card";
 
         const title = document.createElement("h3");
@@ -318,19 +316,17 @@ function renderSubjects() {
         checkbox.type = "checkbox";
         checkbox.checked = !!completed[index];
 
-        const labelText = document.createTextNode(
-            "Subject Completed"
+        label.append(
+            checkbox,
+            document.createTextNode(" Subject Completed")
         );
-
-        label.append(checkbox, labelText);
 
         const status = document.createElement("p");
         status.className = "status";
 
         function showStatus() {
             status.textContent = checkbox.checked
-                ? "Completed"
-                : "Pending";
+                ? "Completed" : "Pending";
 
             status.classList.toggle("done", checkbox.checked);
         }
@@ -338,49 +334,44 @@ function renderSubjects() {
         showStatus();
 
         checkbox.addEventListener("change", () => {
-
             completed[index] = checkbox.checked;
-
             showStatus();
             saveProgress();
             updateProgress();
         });
 
-        card.append(title, label, status);
+        const deleteBtn = document.createElement("button");
 
-const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.textContent = "🗑 Delete Subject";
+        deleteBtn.className = "delete-btn";
 
-deleteBtn.textContent = "🗑 Delete Subject";
-deleteBtn.className = "delete-btn";
+        deleteBtn.addEventListener("click", () => {
 
-deleteBtn.addEventListener("click", () => {
+            if (!confirm("Delete " + subject + "?")) return;
 
-    if (confirm("Are you sure you want to delete " + subject + "?")) {
+            subjects.splice(index, 1);
 
-        subjects.splice(index, 1);
+            const updated = {};
 
-        const updated = {};
+            subjects.forEach((s, i) => {
+                const oldIndex = i >= index ? i + 1 : i;
+                updated[i] = !!completed[oldIndex];
+            });
 
-        subjects.forEach((s, i) => {
-            const oldIndex = i >= index ? i + 1 : i;
-            updated[i] = !!completed[oldIndex];
+            completed = updated;
+
+            saveProgress();
+            renderSubjects();
         });
 
-        completed = updated;
-
-        saveProgress();
-        renderSubjects();
-    }
-});
-
-card.appendChild(deleteBtn);
+        card.append(title, label, status, deleteBtn);
 
         container.appendChild(card);
     });
 
     updateProgress();
 }
-
 function saveProgress() {
 
     const key = "gateProgress_" + user + "_" + currentPaper;
